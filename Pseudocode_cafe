@@ -1,0 +1,72 @@
+START
+
+DEFINE menu with items and prices
+
+DISPLAY "Welcome to Python Cafe"
+
+CALL display_menu
+
+CALL take_order → store result in subtotal
+
+CALL calculate_gst(subtotal) → gst_amount
+
+CALL calculate_discount(subtotal) → discount_amount
+
+final_amount = subtotal + gst_amount - discount_amount
+
+CALL print_bill(subtotal, gst_amount, discount_amount, final_amount)
+
+END PROGRAM
+
+FUNCTION display_menu
+    DISPLAY "Menu"
+    FOR each item in menu
+        DISPLAY item name and price
+    END FOR
+END FUNCTION
+
+FUNCTION take_order
+    SET total = 0
+
+    WHILE true
+        ASK user to enter item name or "done"
+
+        IF input is "done"
+            EXIT loop
+        END IF
+
+        IF item exists in menu
+            ASK user for quantity
+            cost = price * quantity
+            total = total + cost
+            DISPLAY item added and cost
+        ELSE
+            DISPLAY "Item not available"
+        END IF
+    END WHILE
+
+    RETURN total
+END FUNCTION
+
+FUNCTION calculate_gst(amount)
+    gst = amount * 5%
+    RETURN gst
+END FUNCTION
+
+FUNCTION calculate_discount(amount)
+    IF amount >= 300
+        discount = amount * 10%
+    ELSE
+        discount = 0
+    END IF
+    RETURN discount
+END FUNCTION
+
+FUNCTION print_bill(subtotal, gst, discount, final_amount)
+    DISPLAY "Bill Summary"
+    DISPLAY subtotal
+    DISPLAY gst
+    DISPLAY discount
+    DISPLAY final amount
+    DISPLAY "Thank you message"
+END FUNCTION
